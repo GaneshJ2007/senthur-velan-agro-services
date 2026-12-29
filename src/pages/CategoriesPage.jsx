@@ -1,16 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Layers } from 'lucide-react';
 import CategoriesSection from '../components/CategoriesSection';
-import { getCategories } from '../services/productService';
+import { useCatalog } from '../context/CatalogContext';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function CategoriesPage() {
-  const [categories, setCategories] = useState([]);
+  const { categories } = useCatalog();
   const { t } = useLanguage();
-
-  useEffect(() => {
-    getCategories().then((res) => setCategories(res.data));
-  }, []);
 
   return (
     <section className="page-section">

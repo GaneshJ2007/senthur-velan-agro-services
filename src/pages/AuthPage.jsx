@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Info, Lock, LogOut, Mail, Phone, Sprout, User } from 'lucide-react';
+import { CheckCircle2, Info, LayoutDashboard, Lock, LogOut, Mail, Phone, ShieldCheck, Sprout, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -39,14 +39,19 @@ export default function AuthPage() {
 
     setLoading(true);
     try {
+      let res;
       if (mode === 'login') {
-        await login({ email: form.email, password: form.password });
+        res = await login({ email: form.email, password: form.password });
       } else {
-        await register(form);
+        res = await register(form);
       }
-      navigate(redirectPath);
-    } catch {
-      setError(t('auth.errFailed'));
+      if (res?.user?.role === 'admin' && !searchParams.get('redirect')) {
+        navigate('/admin');
+      } else {
+        navigate(redirectPath);
+      }
+    } catch (err) {
+      setError(err?.message || t('auth.errFailed'));
     } finally {
       setLoading(false);
     }
@@ -85,7 +90,13 @@ export default function AuthPage() {
             </div>
 
             <div className="auth-account-actions">
-              <Link to="/" className="btn btn--primary full-width">
+              {user.role === 'admin' && (
+                <Link to="/admin" className="btn btn--primary full-width">
+                  <LayoutDashboard size={17} />
+                  <span>Open Billing ERP Dashboard</span>
+                </Link>
+              )}
+              <Link to="/" className={`btn ${user.role === 'admin' ? 'btn--outline' : 'btn--primary'} full-width`}>
                 {t('auth.goHome')}
               </Link>
               <Link to="/products" className="btn btn--outline full-width">
@@ -161,6 +172,16 @@ export default function AuthPage() {
             </div>
           )}
 
+          {reason === 'admin' && (
+            <div className="form-alert form-alert--success">
+              <ShieldCheck size={18} />
+              <span>
+                <strong>Admin ERP Login:</strong> Please sign in with your
+                administrator credentials to open Billing &amp; Stock ERP.
+              </span>
+            </div>
+          )}
+
           {error && <div className="form-alert form-alert--error">{error}</div>}
 
           <form onSubmit={handleSubmit} className="contact-form">
@@ -199,14 +220,18 @@ export default function AuthPage() {
             )}
 
             <div className="form-group">
-              <label htmlFor="auth-email">{t('auth.emailLabel')}</label>
+              <label htmlFor="auth-email">
+                {mode === 'login' ? t('auth.loginIdentifierLabel') : t('auth.emailLabel')}
+              </label>
               <div className="input-with-icon">
                 <Mail size={17} />
                 <input
                   id="auth-email"
-                  type="email"
+                  type={mode === 'login' ? 'text' : 'email'}
                   name="email"
-                  placeholder="farmer@example.com"
+                  placeholder={
+                    mode === 'login' ? 'admin or farmer@example.com' : 'farmer@example.com'
+                  }
                   value={form.email}
                   onChange={handleChange}
                 />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Languages, Menu, Moon, ShoppingCart, Sun, User, X, LogOut } from 'lucide-react';
+import { Languages, LayoutDashboard, Menu, Moon, ShoppingCart, Sun, User, X, LogOut } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -42,7 +42,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`navbar-wrapper ${isScrolled ? 'navbar-wrapper--scrolled' : ''}`}>
+    <header className={`navbar-wrapper no-print ${isScrolled ? 'navbar-wrapper--scrolled' : ''}`}>
       <div className="container navbar">
         <BrandLogo />
 
@@ -118,6 +118,13 @@ export default function Navbar() {
           >
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
+
+          {user?.role === 'admin' && (
+            <Link to="/admin" className="btn btn--primary navbar__erp-btn">
+              <LayoutDashboard size={15} />
+              <span>Admin ERP</span>
+            </Link>
+          )}
 
           {user ? (
             <div className="navbar__user-pill">
@@ -231,17 +238,13 @@ export default function Navbar() {
           </div>
 
           <div className="mobile-nav__footer">
-            <button
-            type="button"
-            className="navbar__theme-btn"
-            onClick={toggleTheme}
-            title={theme === 'light' ? t('nav.darkMode') : t('nav.lightMode')}
-            aria-label={theme === 'light' ? t('nav.darkMode') : t('nav.lightMode')}
-          >
-            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-
-          {user ? (
+            {user?.role === 'admin' && (
+              <Link to="/admin" className="btn btn--primary full-width">
+                <LayoutDashboard size={17} />
+                Admin Billing ERP
+              </Link>
+            )}
+            {user ? (
               <button
                 type="button"
                 className="btn btn--outline full-width"

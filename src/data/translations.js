@@ -199,7 +199,7 @@ export const TRANSLATIONS = {
       bannerEyebrow: 'Order Summary',
       bannerTitle: 'Your Fertilizer Cart',
       bannerSubtitle:
-        'Review selected bags and quantities, then sign in to place an order request or confirm stock directly via WhatsApp.',
+        'Review selected bags and quantities, then sign in to place your order request.',
       orderSuccessTitle: 'Order Request Submitted!',
       orderSuccessDesc:
         'Thank you for choosing Senthur Velan Agro Services. Our store team will confirm stock and pickup/delivery timing shortly.',
@@ -240,6 +240,7 @@ export const TRANSLATIONS = {
       fullName: 'Full Name',
       enterName: 'Enter your name',
       mobileNumber: 'Mobile Number',
+      loginIdentifierLabel: 'Email Address or Admin Username',
       emailLabel: 'Email Address',
       passwordLabel: 'Password',
       pleaseWait: 'Please wait...',
@@ -482,7 +483,7 @@ export const TRANSLATIONS = {
       bannerEyebrow: 'ஆர்டர் சுருக்கம்',
       bannerTitle: 'உங்கள் உரக் கூடை',
       bannerSubtitle:
-        'தேர்ந்தெடுத்த மூட்டைகள் மற்றும் அளவுகளைச் சரிபார்த்து, ஆர்டர் செய்ய உள்நுழையவும் அல்லது வாட்ஸ்அப் மூலம் உறுதிப்படுத்தவும்.',
+        'தேர்ந்தெடுத்த மூட்டைகள் மற்றும் அளவுகளைச் சரிபார்த்து, உங்கள் ஆர்டர் கோரிக்கையைச் சமர்ப்பிக்க உள்நுழையவும்.',
       orderSuccessTitle: 'ஆர்டர் கோரிக்கை சமர்ப்பிக்கப்பட்டது!',
       orderSuccessDesc:
         'செந்தூர் வேலன் அக்ரோ சர்வீசஸை தேர்ந்தெடுத்ததற்கு நன்றி. எங்கள் கடை குழு விரைவில் இருப்பு மற்றும் விநியோக நேரத்தை உறுதிப்படுத்தும்.',
@@ -524,6 +525,7 @@ export const TRANSLATIONS = {
       fullName: 'முழுப் பெயர்',
       enterName: 'உங்கள் பெயரை உள்ளிடவும்',
       mobileNumber: 'அலைபேசி எண்',
+      loginIdentifierLabel: 'மின்னஞ்சல் அல்லது நிர்வாகி பெயர்',
       emailLabel: 'மின்னஞ்சல் முகவரி',
       passwordLabel: 'கடவுச்சொல்',
       pleaseWait: 'காத்திருக்கவும்...',

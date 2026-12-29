@@ -1,43 +1,59 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, Sprout } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
-import { getAllProducts, getCategories } from '../services/productService';
+import { useCatalog } from '../context/CatalogContext';
 import { useLanguage } from '../context/LanguageContext';
-import { localizeCategory } from '../data/translations';
+import { localizeCategory, PRODUCT_TA_OVERRIDES } from '../data/translations';
 
 export default function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get('category') || 'all';
 
-  const [categories, setCategories] = useState([]);
-  const [products, setProducts] = useState([]);
+  const { categories, products: allProducts } = useCatalog();
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('featured');
-  const [loading, setLoading] = useState(true);
   const { language, t } = useLanguage();
 
-  useEffect(() => {
-    getCategories().then((res) => setCategories(res.data));
-  }, []);
+  const products = useMemo(() => {
+    let filtered = [...allProducts];
 
-  useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
-    getAllProducts({
-      category: activeCategory,
-      search: searchQuery,
-      sort: sortBy,
-    }).then((res) => {
-      if (isMounted) {
-        setProducts(res.data);
-        setLoading(false);
-      }
-    });
-    return () => {
-      isMounted = false;
-    };
-  }, [activeCategory, searchQuery, sortBy]);
+    if (activeCategory && activeCategory !== 'all') {
+      filtered = filtered.filter((p) => p.categorySlug === activeCategory);
+    }
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      filtered = filtered.filter((p) => {
+        const ta = PRODUCT_TA_OVERRIDES[p.id];
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.cropSuitability.toLowerCase().includes(q) ||
+          (p.npkRatio && p.npkRatio.toLowerCase().includes(q)) ||
+          (p.sku && p.sku.toLowerCase().includes(q)) ||
+          (ta &&
+            (ta.name.toLowerCase().includes(q) ||
+              ta.category.toLowerCase().includes(q) ||
+              ta.cropSuitability.toLowerCase().includes(q)))
+        );
+      });
+    }
+
+    if (sortBy === 'price-asc') {
+      filtered.sort((a, b) => a.price - b.price);
+    } else if (sortBy === 'price-desc') {
+      filtered.sort((a, b) => b.price - a.price);
+    } else if (sortBy === 'name-asc') {
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+    } else {
+      filtered.sort((a, b) => Number(b.featured) - Number(a.featured));
+    }
+
+    return filtered;
+  }, [allProducts, activeCategory, searchQuery, sortBy]);
+
+  const loading = false;
 
   const handleCategoryChange = (slug) => {
     if (slug === 'all') {

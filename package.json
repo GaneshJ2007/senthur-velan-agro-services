@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "erp": "node --no-warnings erp/server.js",
     "build": "vite build",
     "preview": "vite preview"
   },

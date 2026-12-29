@@ -1,0 +1,12 @@
+{
+  "name": "senthur-velan-agro-erp",
+  "version": "1.0.0",
+  "description": "Billing, Inventory & Reporting ERP for Senthur Velan Agro Services",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

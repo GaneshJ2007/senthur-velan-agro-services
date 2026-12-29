@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senthur Velan Agro Services — Billing & Inventory ERP</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="erp-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar no-print">
+      <div class="brand-box">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="9" fill="#d9f99d" fill-opacity="0.16"/>
+            <path d="M18 29V15" stroke="#bef264" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18 22C12 22 9 18 9 12C15 12 18 15 18 22Z" fill="#a3e635"/>
+            <path d="M18 18C24 18 27 14 27 8C21 8 18 11 18 18Z" fill="#d9f99d"/>
+            <path d="M12 29H24" stroke="#bef264" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div id="sidebarShopName" class="brand-name">Senthur Velan</div>
+          <div class="brand-sub">Agro Services ERP</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <div class="nav-group-label">OPERATIONS</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item nav-primary-cta" data-view="billing">
+          <span class="nav-icon" data-icon="bill"></span>
+          <span>New Bill / POS</span>
+          <kbd class="kbd-hint">F2</kbd>
+        </button>
+        <button class="nav-item" data-view="invoices">
+          <span class="nav-icon" data-icon="invoices"></span>
+          <span>Bill History</span>
+        </button>
+
+        <div class="nav-group-label">MASTERS & STOCK</div>
+        <button class="nav-item" data-view="inventory">
+          <span class="nav-icon" data-icon="stock"></span>
+          <span>Inventory / Stock</span>
+          <span id="sidebarLowBadge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-item" data-view="bulk-update">
+          <span class="nav-icon" data-icon="bulk"></span>
+          <span>Quick Stock & Price</span>
+        </button>
+        <button class="nav-item" data-view="customers">
+          <span class="nav-icon" data-icon="customers"></span>
+          <span>Customers</span>
+        </button>
+
+        <div class="nav-group-label">REPORTS & ADMIN</div>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon" data-icon="reports"></span>
+          <span>Sales & Reports</span>
+        </button>
+        <button class="nav-item" data-view="movements">
+          <span class="nav-icon" data-icon="history"></span>
+          <span>Stock Ledger</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span>Shop Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-dot-row">
+          <span class="live-dot"></span>
+          <span>Local SQLite Database</span>
+        </div>
+        <div class="shortcut-hint">F2 New Bill • F4 Customer • Esc Close</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Toggle Menu">☰</button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <div id="pageSubtitle" class="page-subtitle">Senthur Velan Agro Services — Real-time overview</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div id="liveClock" class="clock-chip"></div>
+          <button class="btn btn-outline btn-sm" onclick="app.navigate('inventory', {filter:'alert'})" id="topAlertBtn" title="Low & Out of Stock Alerts">
+            ⚠ Alerts <span id="topAlertCount" class="pill-count">0</span>
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="app.navigate('billing')">
+            + New Bill (F2)
+          </button>
+        </div>
+      </header>
+
+      <main id="viewContainer" class="view-container no-print">
+        <!-- Rendered dynamically -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Layer -->
+  <div id="modalBackdrop" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div id="modalCard" class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Modal</h2>
+        <button id="modalCloseBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack no-print" aria-live="polite"></div>
+
+  <!-- Dedicated Print Area (shown only on print / preview) -->
+  <div id="printArea" class="print-only"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   Lock,
-  MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
@@ -12,7 +11,6 @@ import {
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { SHOP_INFO } from '../data/mockProducts';
 import { localizeProduct } from '../data/translations';
 
 export default function CartPage() {
@@ -26,21 +24,6 @@ export default function CartPage() {
     setOrderPlaced(true);
     clearCart();
   };
-
-  const whatsappSummaryUrl = `https://wa.me/${
-    SHOP_INFO.whatsappNumber
-  }?text=${encodeURIComponent(
-    `Hello ${SHOP_INFO.name},\nCustomer: ${user?.name || 'Guest'} (${
-      user?.email || ''
-    })\nI would like to order:\n${items
-      .map(
-        (i) =>
-          `- ${i.name} (${i.unit}) x ${i.quantity} = ₹${(
-            i.price * i.quantity
-          ).toLocaleString('en-IN')}`
-      )
-      .join('\n')}\nEstimated Total: ₹${subtotal.toLocaleString('en-IN')}`
-  )}`;
 
   return (
     <section className="page-section">
@@ -138,25 +121,13 @@ export default function CartPage() {
               </div>
 
               {user ? (
-                <>
-                  <button
-                    type="button"
-                    className="btn btn--primary btn--lg full-width"
-                    onClick={handleRequestOrder}
-                  >
-                    {t('cart.placeOrderBtn')}
-                  </button>
-
-                  <a
-                    href={whatsappSummaryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--whatsapp full-width"
-                  >
-                    <MessageCircle size={18} />
-                    <span>{t('cart.whatsappOrderBtn')}</span>
-                  </a>
-                </>
+                <button
+                  type="button"
+                  className="btn btn--primary btn--lg full-width"
+                  onClick={handleRequestOrder}
+                >
+                  {t('cart.placeOrderBtn')}
+                </button>
               ) : (
                 <div className="cart-login-gate">
                   <div className="cart-login-gate__notice">

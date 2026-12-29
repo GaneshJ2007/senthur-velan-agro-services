@@ -123,6 +123,20 @@ function formatNameFromEmail(email = '') {
   return prefix.charAt(0).toUpperCase() + prefix.slice(1);
 }
 
+export const ADMIN_CREDENTIALS = {
+  username: 'admin',
+  password: 'admin',
+  emails: ['senthurvelan642@gmail.com', 'admin@senthurvelanagro.com'],
+};
+
+export function isAdminIdentifier(identifier = '') {
+  const normalized = identifier.trim().toLowerCase();
+  return (
+    normalized === ADMIN_CREDENTIALS.username ||
+    ADMIN_CREDENTIALS.emails.includes(normalized)
+  );
+}
+
 export async function loginAccount(credentials) {
   try {
     const data = await apiRequest('/auth/login', {
@@ -131,16 +145,39 @@ export async function loginAccount(credentials) {
     });
     return { success: true, user: data.user, token: data.token, source: 'api' };
   } catch {
-    const normalizedEmail = credentials.email.trim().toLowerCase();
+    const rawIdentifier = (credentials.email || '').trim();
+    const normalized = rawIdentifier.toLowerCase();
+    const isAdmin = isAdminIdentifier(normalized);
+
+    if (isAdmin) {
+      if (credentials.password !== ADMIN_CREDENTIALS.password) {
+        throw new Error('Invalid admin username or password.');
+      }
+      return {
+        success: true,
+        user: {
+          id: 0,
+          name: 'Admin',
+          email: rawIdentifier.includes('@')
+            ? rawIdentifier
+            : 'senthurvelan642@gmail.com',
+          username: 'admin',
+          role: 'admin',
+        },
+        token: 'demo-admin-token',
+        source: 'mock',
+      };
+    }
+
     const existingUsers = getStoredDemoUsers();
     const matched = existingUsers.find(
-      (u) => u.email.toLowerCase() === normalizedEmail
+      (u) => u.email.toLowerCase() === normalized
     );
 
     const user = matched || {
       id: 1,
-      name: formatNameFromEmail(credentials.email),
-      email: credentials.email.trim(),
+      name: formatNameFromEmail(rawIdentifier),
+      email: rawIdentifier,
       role: 'customer',
     };
 

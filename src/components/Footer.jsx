@@ -9,18 +9,20 @@ import {
   Youtube,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
-import { CATEGORIES, SHOP_INFO } from '../data/mockProducts';
+import { SHOP_INFO } from '../data/mockProducts';
 import { useAuth } from '../context/AuthContext';
+import { useCatalog } from '../context/CatalogContext';
 import { useLanguage } from '../context/LanguageContext';
 import { localizeCategory } from '../data/translations';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { user } = useAuth();
+  const { categories } = useCatalog();
   const { language, t } = useLanguage();
 
   return (
-    <footer className="footer">
+    <footer className="footer no-print">
       <div className="container footer__main">
         {/* Brand Column */}
         <div className="footer__brand-col">
@@ -98,7 +100,7 @@ export default function Footer() {
         <div className="footer__col">
           <h4 className="footer__heading">{t('footer.categoriesTitle')}</h4>
           <ul className="footer__list">
-            {CATEGORIES.map((rawCat) => {
+            {categories.map((rawCat) => {
               const cat = localizeCategory(rawCat, language);
               return (
                 <li key={cat.id}>

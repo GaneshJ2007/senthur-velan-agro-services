@@ -17,6 +17,10 @@ yarn-error.log*
 pnpm-debug.log*
 *.log
 
+# Database WAL/SHM files
+*.db-shm
+*.db-wal
+
 # Editor & OS files
 .vscode/*
 !.vscode/extensions.json

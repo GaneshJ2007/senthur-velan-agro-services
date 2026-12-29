@@ -1,0 +1,846 @@
+/* ==========================================================
+   Fertilizer Shop Billing ERP & Print Invoice Styles
+   ========================================================== */
+
+.erp-page {
+  background-color: var(--color-surface-tinted);
+  min-height: calc(100vh - 76px);
+  padding-bottom: 64px;
+}
+
+.erp-page--embed {
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.erp-header-bar {
+  background: linear-gradient(135deg, var(--color-dark-green-deep) 0%, var(--color-dark-green) 60%, var(--color-leaf-green) 100%);
+  color: var(--color-white);
+  padding: 34px 0;
+}
+
+.erp-header-bar--compact {
+  padding: 20px 0;
+}
+
+.erp-header-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.erp-iframe-wrap {
+  width: 100%;
+  flex: 1;
+  background: #f4f7f4;
+}
+
+.erp-iframe {
+  width: 100%;
+  height: calc(100vh - 165px);
+  min-height: 760px;
+  border: 0;
+  display: block;
+}
+
+.erp-header-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.erp-header-bar__title {
+  color: var(--color-white);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  margin-bottom: 6px;
+}
+
+.erp-header-bar__sub {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.92rem;
+}
+
+.erp-container {
+  padding-top: 28px;
+}
+
+/* KPI Cards */
+.erp-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.erp-kpi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-xs);
+}
+
+.erp-kpi-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-mint-soft);
+  color: var(--color-leaf-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.erp-kpi-card__icon--warn {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.erp-kpi-card span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.erp-kpi-card strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-heading);
+}
+
+/* ERP Main Tabs */
+.erp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.erp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border);
+  background-color: var(--bg-card);
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.erp-tab:hover {
+  border-color: var(--color-leaf-green);
+  color: var(--color-heading);
+}
+
+.erp-tab--active {
+  background-color: var(--color-leaf-green);
+  border-color: var(--color-leaf-green);
+  color: var(--color-white);
+}
+
+/* Panels */
+.erp-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.erp-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.erp-panel__head--wrap {
+  flex-wrap: wrap;
+}
+
+.erp-panel__sub {
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.erp-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* POS Billing Grid */
+.erp-billing-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.erp-billing-left {
+  display: grid;
+  gap: 22px;
+}
+
+.erp-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-input);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  height: 44px;
+  color: var(--color-text-muted);
+  margin-bottom: 14px;
+}
+
+.erp-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.92rem;
+  color: var(--color-text-primary);
+}
+
+.erp-selected-cust {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.erp-selected-cust strong {
+  display: block;
+}
+
+.erp-cust-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.erp-cust-chip {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-tinted);
+  color: var(--color-text-primary);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.erp-cust-chip--active,
+.erp-cust-chip:hover {
+  border-color: var(--color-leaf-green);
+  background-color: var(--color-mint-soft);
+  color: var(--color-heading);
+}
+
+.erp-quick-form {
+  display: grid;
+  gap: 12px;
+}
+
+.erp-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.erp-quick-form input,
+.erp-form-grid-2 input,
+.erp-form-grid-2 select,
+.erp-select {
+  padding: 10px 12px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-input);
+  color: var(--color-text-primary);
+  font-size: 0.9rem;
+}
+
+.erp-product-picker {
+  display: grid;
+  gap: 10px;
+  max-height: 390px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.erp-picker-item {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface-tinted);
+}
+
+.erp-picker-item__img {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: contain;
+  background-color: var(--color-white);
+  padding: 4px;
+}
+
+.erp-picker-item__info strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-heading);
+}
+
+.erp-picker-item__info span {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.erp-add-btn {
+  width: auto !important;
+  padding: 7px 12px !important;
+}
+
+.text-ok {
+  font-style: normal;
+  color: var(--color-leaf-bright);
+  font-weight: 700;
+}
+
+.text-warn {
+  font-style: normal;
+  color: #d97706;
+  font-weight: 700;
+}
+
+/* Bill Builder */
+.erp-bill-builder {
+  display: grid;
+  gap: 16px;
+}
+
+.erp-empty-bill {
+  padding: 36px 16px;
+  text-align: center;
+  border: 1px dashed var(--color-mint-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.erp-bill-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.erp-bill-options select,
+.erp-bill-options input {
+  width: 100%;
+  padding: 10px 10px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-input);
+  color: var(--color-text-primary);
+  font-size: 0.88rem;
+}
+
+.erp-bill-totals {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-tinted);
+  border: 1px solid var(--color-border);
+  display: grid;
+  gap: 8px;
+  font-size: 0.94rem;
+}
+
+.erp-bill-totals > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.erp-bill-totals__grand {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.15rem;
+  color: var(--color-heading);
+}
+
+/* Tables & Inventory */
+.erp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.erp-toolbar .erp-search-box {
+  flex: 1;
+  min-width: 240px;
+  margin-bottom: 0;
+}
+
+.erp-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.erp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.erp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.erp-table th {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1.5px solid var(--color-border);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.erp-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.erp-table-sub {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.erp-mini-input {
+  width: 62px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--bg-input);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.erp-mini-input--rate {
+  width: 78px;
+}
+
+.erp-prod-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.erp-prod-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: contain;
+  background-color: var(--color-white);
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.erp-stock-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.erp-step-btn,
+.erp-restock-btn,
+.erp-icon-btn {
+  border: 1px solid var(--color-border);
+  background-color: var(--bg-card);
+  color: var(--color-heading);
+  border-radius: 6px;
+  padding: 5px 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.erp-restock-btn {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-leaf-green);
+}
+
+.erp-icon-btn--danger:hover {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.erp-stock-val {
+  min-width: 26px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.erp-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.erp-status--in {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.erp-status--low {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.erp-status--out {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.erp-row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.erp-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--color-mint-soft);
+  color: var(--color-leaf-bright);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.erp-customers-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Subtabs */
+.erp-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.erp-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-tinted);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.erp-subtab--active {
+  background-color: var(--color-dark-green);
+  color: var(--color-white);
+  border-color: var(--color-dark-green);
+}
+
+.erp-section-title {
+  margin: 18px 0 12px;
+}
+
+/* Modals */
+.erp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(8, 22, 14, 0.65);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.erp-modal {
+  width: min(740px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.erp-modal--invoice {
+  width: min(820px, 100%);
+}
+
+.erp-modal__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.erp-modal__toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.erp-modal-form {
+  display: grid;
+  gap: 16px;
+}
+
+.erp-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Printable Invoice Sheet */
+.invoice-sheet {
+  background-color: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.invoice-sheet h2 {
+  color: #143d25;
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.invoice-sheet__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #143d25;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
+
+.invoice-sheet__meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.invoice-sheet__badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background-color: #143d25;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  margin-bottom: 6px;
+}
+
+.invoice-sheet__customer {
+  background-color: #f4f8f4;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+  font-size: 0.86rem;
+}
+
+.invoice-table th {
+  background-color: #143d25;
+  color: #ffffff;
+  text-align: left;
+  padding: 8px 10px;
+}
+
+.invoice-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.invoice-table .num {
+  text-align: right;
+}
+
+.invoice-sku {
+  font-size: 0.74rem;
+  color: #6b7280;
+}
+
+.invoice-sheet__summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #d1d5db;
+}
+
+.invoice-notes {
+  max-width: 360px;
+  font-size: 0.82rem;
+  color: #4b5563;
+}
+
+.invoice-terms {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: #6b7280;
+}
+
+.invoice-totals {
+  min-width: 220px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.invoice-totals > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.invoice-totals__grand {
+  padding-top: 6px;
+  border-top: 2px solid #143d25;
+  font-size: 1.08rem;
+  color: #143d25;
+}
+
+.invoice-sheet__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 38px;
+  padding-top: 10px;
+  border-top: 1px dashed #9ca3af;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .erp-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .erp-billing-grid,
+  .erp-customers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .erp-kpi-row,
+  .erp-form-grid-2,
+  .erp-bill-options {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-sheet__header,
+  .invoice-sheet__summary {
+    flex-direction: column;
+  }
+
+  .invoice-sheet__meta {
+    text-align: left;
+  }
+}
+
+/* Dedicated Print Styles — Prints ONLY the Invoice */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .erp-modal-backdrop {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+
+  .erp-modal {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    max-height: none;
+    width: 100%;
+  }
+
+  #printable-invoice,
+  #printable-invoice * {
+    visibility: visible;
+  }
+
+  #printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    padding: 12px;
+  }
+}

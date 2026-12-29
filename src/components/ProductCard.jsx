@@ -9,7 +9,8 @@ export default function ProductCard({ product: rawProduct }) {
   const { language, t } = useLanguage();
   const navigate = useNavigate();
   const product = localizeProduct(rawProduct, language);
-  const isLowStock = rawProduct.availability.toLowerCase().includes('low');
+  const isOutOfStock = Number(rawProduct.stockCount) <= 0;
+  const isLowStock = !isOutOfStock && rawProduct.availability.toLowerCase().includes('low');
 
   const openProductDetails = () => {
     navigate(`/products/${product.id}`);
@@ -40,11 +41,23 @@ export default function ProductCard({ product: rawProduct }) {
         />
         <span
           className={`product-card__status ${
-            isLowStock ? 'product-card__status--low' : 'product-card__status--in'
+            isOutOfStock
+              ? 'product-card__status--out'
+              : isLowStock
+              ? 'product-card__status--low'
+              : 'product-card__status--in'
           }`}
         >
-          {isLowStock ? <AlertCircle size={13} /> : <CheckCircle2 size={13} />}
-          {isLowStock ? t('productCard.lowStock') : t('productCard.inStock')}
+          {isOutOfStock || isLowStock ? (
+            <AlertCircle size={13} />
+          ) : (
+            <CheckCircle2 size={13} />
+          )}
+          {isOutOfStock
+            ? 'Out of Stock'
+            : isLowStock
+            ? t('productCard.lowStock')
+            : t('productCard.inStock')}
         </span>
       </div>
 
@@ -83,13 +96,14 @@ export default function ProductCard({ product: rawProduct }) {
           <button
             type="button"
             className="btn btn--primary-card"
+            disabled={isOutOfStock}
             onClick={(e) => {
               e.stopPropagation();
-              addToCart(rawProduct, 1);
+              if (!isOutOfStock) addToCart(rawProduct, 1);
             }}
           >
             <ShoppingCart size={14} />
-            <span>{t('productCard.addToCart')}</span>
+            <span>{isOutOfStock ? 'Out of Stock' : t('productCard.addToCart')}</span>
           </button>
         </div>
       </div>

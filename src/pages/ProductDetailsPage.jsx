@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -10,7 +10,7 @@ import {
   ShoppingCart,
   Sprout,
 } from 'lucide-react';
-import { getAllProducts, getProductById } from '../services/productService';
+import { useCatalog } from '../context/CatalogContext';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
 import { localizeProduct } from '../data/translations';
@@ -18,38 +18,26 @@ import ProductCard from '../components/ProductCard';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
+  const { products } = useCatalog();
   const { addToCart } = useCart();
   const { language, t } = useLanguage();
-  const [rawProduct, setRawProduct] = useState(null);
-  const [related, setRelated] = useState([]);
   const [quantity, setQuantity] = useState(1);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
     setQuantity(1);
-
-    getProductById(id).then(async (res) => {
-      if (!isMounted) return;
-      setRawProduct(res.data);
-      if (res.data) {
-        const allRes = await getAllProducts();
-        if (isMounted) {
-          setRelated(
-            allRes.data
-              .filter((p) => p.id !== res.data.id)
-              .slice(0, 4)
-          );
-        }
-      }
-      setLoading(false);
-    });
-
-    return () => {
-      isMounted = false;
-    };
   }, [id]);
+
+  const rawProduct = useMemo(
+    () => products.find((p) => p.id === Number(id)) || null,
+    [products, id]
+  );
+
+  const related = useMemo(() => {
+    if (!rawProduct) return [];
+    return products.filter((p) => p.id !== rawProduct.id).slice(0, 4);
+  }, [products, rawProduct]);
+
+  const loading = false;
 
   if (loading) {
     return (

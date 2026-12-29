@@ -362,6 +362,11 @@
   color: var(--color-warning-text);
 }
 
+.product-card__status--out {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
 .product-card__body {
   padding: 16px;
   display: flex;
